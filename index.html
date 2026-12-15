@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2A161D">
+  <meta name="description" content="Brenda Silva — Psicóloga. Cuidar da sua mente também é um ato de amor.">
+  <title>Brenda Silva — Psicóloga</title>
+
+  <!-- Google Fonts para caligrafia e tipografia limpa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-blush-center: #FFF5F1;
+      --bg-blush-mid: #FCEAE4;
+      --bg-blush-edge: #F7DDD4;
+      --wine-deep: #4A0E24;
+      --wine-mid: #6B1534;
+      --wine-light: #7A2441;
+      --gold-champagne: #DFB98A;
+      --gold-dark: #D4A36A;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #2A161D;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Container principal: tela cheia no mobile, cartão 9:16 no desktop */
+    .bio-card {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 58%, var(--bg-blush-center) 0%, var(--bg-blush-mid) 58%, var(--bg-blush-edge) 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      animation: cardReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        align-items: center;
+      }
+
+      .bio-card {
+        min-height: 844px;
+        border-radius: 36px;
+        margin: 20px 0;
+      }
+    }
+
+    /* Área superior da foto */
+    .photo-area {
+      position: relative;
+      width: 100%;
+      /* altura definida (percentual não funcionava: o pai não tinha altura fixa) */
+      height: clamp(310px, 40vh, 380px);
+      background: linear-gradient(160deg, #E8D7CE 0%, #D9C3B8 55%, #C9B0A4 100%);
+      overflow: hidden;
+      flex-shrink: 0;
+      animation: photoZoomOut 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Brilho decorativo no canto da foto */
+    .photo-area::before {
+      content: '';
+      position: absolute;
+      top: 12%;
+      right: 12%;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 240, 215, 0.72) 0%, rgba(255, 240, 215, 0) 70%);
+      pointer-events: none;
+      animation: ambientGlowPulse 4.5s ease-in-out infinite;
+    }
+
+    /* Símbolo Psi (Ψ) iluminado, fica atrás da foto */
+    .psi-ambient-glow {
+      position: absolute;
+      top: 10%;
+      right: 11%;
+      font-family: 'Times New Roman', serif;
+      font-size: 4.5rem;
+      line-height: 1;
+      color: rgba(255, 245, 228, 0.52);
+      text-shadow: 0 0 22px rgba(255, 232, 195, 0.85), 0 0 42px rgba(235, 195, 140, 0.45);
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      animation: psiPulse 4.8s ease-in-out infinite;
+    }
+
+    /* Caixa da foto: ocupa toda a área (regra duplicada removida) */
+    .photo-placeholder-box {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      animation: fadeScaleIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    }
+
+    .photo-placeholder-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Se a foto 1.jpg não carregar, mostra um Ψ discreto no lugar */
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 40px;
+      font-family: 'Times New Roman', serif;
+      font-size: 7rem;
+      color: rgba(74, 14, 36, 0.28);
+      user-select: none;
+    }
+
+    .photo-area.no-photo .photo-fallback {
+      display: flex;
+    }
+
+    /* Divisão ondulada entre foto e conteúdo */
+    .wave-divider {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 62px;
+      z-index: 5;
+      pointer-events: none;
+      animation: waveRiseUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    /* Conteúdo inferior */
+    .content-area {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      /* respiro embaixo para não sobrepor as ondas vinho do rodapé */
+      padding: 0 24px 84px 24px;
+      z-index: 10;
+      margin-top: -12px;
+    }
+
+    /* Nome em caligrafia */
+    .brand-name {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(3.35rem, 13vw, 4.1rem);
+      line-height: 0.95;
+      color: var(--wine-deep);
+      text-align: center;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      margin: 0;
+      user-select: none;
+      animation: fadeSlideUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    }
+
+    /* Subtítulo PSICÓLOGA com linhas douradas */
+    .subtitle-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 330px;
+      gap: 12px;
+      margin-top: 2px;
+      margin-bottom: 10px;
+    }
+
+    .gold-line-left {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, #C89355 0%, #DFB98A 65%, rgba(238, 213, 183, 0.2) 100%);
+      transform-origin: right center;
+      animation: lineExpandX 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+    }
+
+    .gold-line-right {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(270deg, #C89355 0%, #DFB98A 65%, rgba(238, 213, 183, 0.2) 100%);
+      transform-origin: left center;
+      animation: lineExpandX 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+    }
+
+    .subtitle-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      color: var(--wine-deep);
+      text-transform: uppercase;
+      padding-left: 0.28em;
+      white-space: nowrap;
+      animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+    }
+
+    /* Frase de apoio + ornamento broto/coração */
+    .tagline-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .tagline-text {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.38;
+      color: var(--wine-deep);
+      text-align: center;
+      font-weight: 400;
+      margin: 0;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+    }
+
+    .heart-sprout-svg {
+      width: 112px;
+      height: 32px;
+      align-self: flex-end;
+      margin-top: -14px;
+      margin-right: 4px;
+      pointer-events: none;
+    }
+
+    /* pathLength="1" no SVG garante que o traço desenhe inteiro, independente do tamanho real */
+    .heart-sprout-path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: drawStroke 1.3s cubic-bezier(0.37, 0, 0.63, 1) 0.72s forwards;
+    }
+
+    /* Botões pílula (WhatsApp e Instagram) */
+    .buttons-stack {
+      width: 100%;
+      max-width: 365px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+      z-index: 12;
+    }
+
+    .pill-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 58px;
+      padding: 0 22px 0 18px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #4D0B23 0%, #741638 52%, #47091F 100%);
+      border: 1.5px solid #DFB98A;
+      box-shadow: 0 6px 16px rgba(74, 14, 36, 0.24), inset 0 1px 1px rgba(255, 235, 210, 0.22);
+      text-decoration: none;
+      color: #FFFFFF;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    /* "backwards" (e não "both"): senão a animação segura o transform final
+       e o efeito de hover/clique nunca funciona */
+    .pill-btn:nth-child(1) {
+      animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.68s backwards;
+    }
+
+    .pill-btn:nth-child(2) {
+      animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.82s backwards;
+    }
+
+    /* Reflexo dourado periódico */
+    .pill-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        110deg,
+        rgba(255, 240, 215, 0) 0%,
+        rgba(255, 235, 200, 0.16) 50%,
+        rgba(255, 240, 215, 0) 100%
+      );
+      transform: skewX(-20deg);
+      pointer-events: none;
+      animation: shimmerSweep 5.5s ease-in-out infinite;
+    }
+
+    .pill-btn:nth-child(2)::after {
+      animation-delay: 2.75s;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2.5px);
+      border-color: #F2D3A8;
+      box-shadow: 0 10px 24px rgba(74, 14, 36, 0.34), 0 0 14px rgba(223, 185, 138, 0.25), inset 0 1px 2px rgba(255, 235, 210, 0.35);
+      filter: brightness(1.06);
+    }
+
+    .pill-btn:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    .pill-btn:hover .btn-icon {
+      transform: scale(1.06);
+    }
+
+    .pill-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .pill-btn:focus-visible {
+      outline: 2px solid #F2D3A8;
+      outline-offset: 3px;
+    }
+
+    .pill-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .btn-icon {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
+    }
+
+    .btn-arrow {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
+    }
+
+    .btn-divider {
+      width: 1px;
+      height: 28px;
+      background-color: rgba(255, 235, 225, 0.35);
+    }
+
+    .btn-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: #FFFFFF;
+    }
+
+    /* Seção de 3 pilares */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      width: 100%;
+      max-width: 360px;
+      align-items: center;
+      margin-bottom: 18px;
+      z-index: 12;
+    }
+
+    .pillar-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px;
+      position: relative;
+      cursor: default;
+    }
+
+    .pillar-item:nth-child(1) {
+      animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.96s both;
+    }
+
+    .pillar-item:nth-child(2) {
+      animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.08s both;
+    }
+
+    .pillar-item:nth-child(3) {
+      animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.2s both;
+    }
+
+    .pillar-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 6%;
+      height: 88%;
+      width: 1px;
+      background-color: rgba(122, 36, 65, 0.55);
+      transform-origin: top center;
+      animation: lineGrowY 0.75s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
+    }
+
+    .pillar-icon {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pillar-item:hover .pillar-icon,
+    .pillar-item:active .pillar-icon {
+      transform: translateY(-3px) scale(1.08);
+    }
+
+    .pillar-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--wine-deep);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Badge com a frase final */
+    .final-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 20px;
+      border-radius: 9999px;
+      border: 1.2px solid #5E142E;
+      background-color: rgba(255, 245, 241, 0.45);
+      color: var(--wine-deep);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-style: italic;
+      font-weight: 400;
+      z-index: 12;
+      max-width: 94%;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.32s backwards;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .final-badge:hover {
+      background-color: rgba(255, 245, 241, 0.78);
+      transform: translateY(-1px);
+    }
+
+    .badge-heart {
+      animation: gentleHeartbeat 2.8s ease-in-out 2s infinite;
+      transform-origin: center;
+    }
+
+    /* Folhagens laterais com brisa suave */
+    .botanical-left {
+      position: absolute;
+      left: -8px;
+      top: 43.5%;
+      width: 82px;
+      height: 155px;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0.55;
+      transform-origin: bottom left;
+      animation: botanicalFadeIn 1.1s ease 0.4s both, botanicalSwayLeft 6.5s ease-in-out 1.5s infinite;
+    }
+
+    .botanical-right {
+      position: absolute;
+      right: -8px;
+      bottom: 18px;
+      width: 84px;
+      height: 180px;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0.55;
+      transform-origin: bottom right;
+      animation: botanicalFadeIn 1.1s ease 0.55s both, botanicalSwayRight 7.2s ease-in-out 1.6s infinite;
+    }
+
+    /* Ondas decorativas do rodapé */
+    .footer-waves {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 115px;
+      pointer-events: none;
+      z-index: 4;
+      animation: waveRiseUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+    }
+
+    .footer-wave-layer-soft {
+      transform-origin: bottom center;
+      animation: footerWaveFloat 8s ease-in-out infinite;
+    }
+
+    .footer-wave-layer-wine {
+      transform-origin: bottom left;
+      animation: footerWineBreathe 7s ease-in-out infinite;
+    }
+
+    /* Keyframes */
+    @keyframes cardReveal {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes photoZoomOut {
+      from { transform: scale(1.05); opacity: 0.7; }
+      to   { transform: scale(1);    opacity: 1; }
+    }
+
+    @keyframes ambientGlowPulse {
+      0%, 100% { transform: scale(1);    opacity: 0.65; }
+      50%      { transform: scale(1.18); opacity: 0.95; }
+    }
+
+    @keyframes psiPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50%      { opacity: 0.78; transform: scale(1.04); }
+    }
+
+    @keyframes fadeScaleIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes waveRiseUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lineExpandX {
+      from { opacity: 0; transform: scaleX(0); }
+      to   { opacity: 1; transform: scaleX(1); }
+    }
+
+    @keyframes lineGrowY {
+      from { opacity: 0; transform: scaleY(0); }
+      to   { opacity: 1; transform: scaleY(1); }
+    }
+
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes shimmerSweep {
+      0%, 62% { left: -130%; }
+      100%    { left: 165%; }
+    }
+
+    @keyframes gentleHeartbeat {
+      0%, 100% { transform: scale(1); }
+      14%      { transform: scale(1.22); }
+      28%      { transform: scale(1); }
+      42%      { transform: scale(1.15); }
+      56%      { transform: scale(1); }
+    }
+
+    @keyframes botanicalFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 0.55; }
+    }
+
+    @keyframes botanicalSwayLeft {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      50%      { transform: rotate(2.4deg) translateY(-3px); }
+    }
+
+    @keyframes botanicalSwayRight {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      50%      { transform: rotate(-2.4deg) translateY(-3px); }
+    }
+
+    @keyframes footerWaveFloat {
+      0%, 100% { transform: translateY(0) scaleX(1); }
+      50%      { transform: translateY(-2.5px) scaleX(1.015); }
+    }
+
+    @keyframes footerWineBreathe {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-2px); }
+    }
+
+    /* Acessibilidade: respeita preferência de movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .heart-sprout-path {
+        stroke-dashoffset: 0 !important;
+      }
+    }
+
+    /* Aviso discreto (aparece só se o link ainda não foi configurado) */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--wine-deep);
+      color: #FFF5F1;
+      border: 1px solid var(--gold-champagne);
+      padding: 10px 20px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 50;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cartão principal 9:16 -->
+  <main class="bio-card" id="bioCard">
+
+    <!-- 1. Topo / área da foto -->
+    <section class="photo-area" id="photoArea" aria-label="Foto profissional">
+      <!-- Símbolo Ψ iluminado ao fundo -->
+      <span class="psi-ambient-glow" aria-hidden="true">Ψ</span>
+
+      <!-- Fallback caso a foto não carregue -->
+      <div class="photo-fallback" aria-hidden="true">Ψ</div>
+
+      <div class="photo-placeholder-box">
+        <img src="1.jpg" alt="Brenda Silva — Psicóloga" fetchpriority="high"
+             onerror="this.style.display='none'; document.getElementById('photoArea').classList.add('no-photo'); console.warn('Foto 1.jpg não encontrada: coloque o arquivo na mesma pasta do index.html.');">
+      </div>
+
+      <!-- Divisão inferior ondulada + linha fina bordô -->
+      <svg class="wave-divider" viewBox="0 0 430 62" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,42 C72,-10 155,32 238,16 C305,3 348,8 380,26 C400,8 416,2 430,0 L430,62 L0,62 Z" fill="#FCECE6"/>
+        <path d="M0,42 C72,-10 155,32 238,16 C305,3 348,8 380,26 C400,8 416,2 430,0" fill="none" stroke="#4A0E24" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </section>
+
+    <!-- Folhagens botânicas laterais em aquarela rosa queimado -->
+    <svg class="botanical-left" id="botanicalLeft" viewBox="0 0 90 170" fill="none" aria-hidden="true">
+      <path d="M-5,155 C20,120 35,70 42,10" stroke="#D68A86" stroke-width="1.2" stroke-opacity="0.6"/>
+      <path d="M42,10 C32,25 32,42 40,52 C48,40 48,22 42,10 Z" fill="#D68A86" fill-opacity="0.55"/>
+      <path d="M36,42 C18,36 4,44 0,56 C14,58 28,52 36,42 Z" fill="#D68A86" fill-opacity="0.5"/>
+      <path d="M39,55 C54,44 70,45 78,54 C66,62 50,62 39,55 Z" fill="#D68A86" fill-opacity="0.55"/>
+      <path d="M31,72 C12,68 -2,76 -6,88 C10,90 24,83 31,72 Z" fill="#D68A86" fill-opacity="0.48"/>
+      <path d="M33,84 C50,74 66,76 74,86 C60,94 44,92 33,84 Z" fill="#D68A86" fill-opacity="0.52"/>
+      <path d="M23,104 C4,100 -8,108 -10,120 C6,120 18,114 23,104 Z" fill="#D68A86" fill-opacity="0.45"/>
+      <path d="M24,115 C42,106 58,108 65,118 C52,126 36,124 24,115 Z" fill="#D68A86" fill-opacity="0.5"/>
+      <path d="M12,138 C30,132 46,136 52,146 C38,152 22,148 12,138 Z" fill="#D68A86" fill-opacity="0.45"/>
+    </svg>
+
+    <svg class="botanical-right" id="botanicalRight" viewBox="0 0 90 190" fill="none" aria-hidden="true">
+      <path d="M88,185 C65,140 52,85 56,12" stroke="#D68A86" stroke-width="1.2" stroke-opacity="0.6"/>
+      <path d="M56,12 C48,26 48,44 55,54 C63,42 63,24 56,12 Z" fill="#D68A86" fill-opacity="0.55"/>
+      <path d="M55,44 C38,34 22,38 15,48 C28,56 44,54 55,44 Z" fill="#D68A86" fill-opacity="0.5"/>
+      <path d="M57,56 C72,48 86,52 92,62 C78,68 65,64 57,56 Z" fill="#D68A86" fill-opacity="0.5"/>
+      <path d="M56,76 C38,66 20,70 12,82 C26,90 44,86 56,76 Z" fill="#D68A86" fill-opacity="0.52"/>
+      <path d="M58,88 C74,80 88,84 94,94 C80,100 66,96 58,88 Z" fill="#D68A86" fill-opacity="0.48"/>
+      <path d="M60,110 C40,100 22,104 14,116 C28,124 48,120 60,110 Z" fill="#D68A86" fill-opacity="0.52"/>
+      <path d="M62,122 C78,114 90,118 95,128 C82,134 70,130 62,122 Z" fill="#D68A86" fill-opacity="0.45"/>
+      <path d="M67,144 C48,136 30,140 22,152 C36,158 54,154 67,144 Z" fill="#D68A86" fill-opacity="0.48"/>
+    </svg>
+
+    <!-- Conteúdo principal -->
+    <div class="content-area">
+
+      <h1 class="brand-name">Brenda Silva</h1>
+
+      <div class="subtitle-row">
+        <span class="gold-line-left"></span>
+        <span class="subtitle-text">PSICÓLOGA</span>
+        <span class="gold-line-right"></span>
+      </div>
+
+      <div class="tagline-wrapper">
+        <p class="tagline-text">
+          Cuidar da sua mente também<br>
+          é um ato de amor.
+        </p>
+        <!-- Ornamento linear broto/coração -->
+        <svg class="heart-sprout-svg" viewBox="0 0 125 36" fill="none" aria-hidden="true">
+          <path class="heart-sprout-path" pathLength="1" d="M2,28 C25,27 48,29 66,22 C70,15 62,5 58,9 C55,12 61,20 66,22 C71,16 78,7 82,11 C85,14 76,22 68,24 C86,31 106,30 123,24"
+                stroke="#4A0E24" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Botões de ação (os links são montados pelo script lá embaixo) -->
+      <nav class="buttons-stack" aria-label="Canais de contato">
+        <a href="#" id="btnWhatsapp" class="pill-btn" data-channel="WhatsApp" aria-label="Falar no WhatsApp">
+          <div class="pill-btn-left">
+            <svg class="btn-icon" width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 4C12.954 4 4 12.954 4 24c0 3.74.102 6.86 2.68 10.22L4.2 43.8l9.86-2.42C17.18 43.1 20.5 44 24 44c11.046 0 20-8.954 20-20S35.046 4 24 4z" fill="#FFFFFF"/>
+              <path d="M24 6.8C14.5 6.8 6.8 14.5 6.8 24c0 3.36.96 6.56 2.78 9.32l-1.82 6.64 6.84-1.78C17.26 39.84 20.56 41.2 24 41.2c9.5 0 17.2-7.7 17.2-17.2S33.5 6.8 24 6.8z" fill="#25D366"/>
+              <path d="M33.6 28.4c-.52-.26-3.08-1.52-3.56-1.7-.48-.18-.82-.26-1.18.26-.34.52-1.34 1.7-1.64 2.04-.3.34-.6.38-1.12.12-.52-.26-2.2-.82-4.18-2.6-1.54-1.38-2.58-3.08-2.88-3.6-.3-.52-.04-.8.22-1.06.24-.24.52-.6.78-.9.26-.3.34-.52.52-.86.18-.34.08-.64-.04-.9-.12-.26-1.18-2.84-1.62-3.88-.42-1.02-.86-.88-1.18-.9h-1c-.34 0-.9.12-1.38.64-.48.52-1.82 1.78-1.82 4.34s1.86 5.04 2.12 5.38c.26.34 3.66 5.6 8.88 7.84 1.24.54 2.2.86 2.96 1.1 1.24.4 2.38.34 3.28.2 1-.14 3.08-1.26 3.52-2.48.44-1.22.44-2.26.3-2.48-.12-.22-.48-.34-1-.6z" fill="#FFFFFF"/>
+            </svg>
+            <span class="btn-divider"></span>
+            <span class="btn-label">WhatsApp</span>
+          </div>
+          <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+
+        <a href="#" id="btnInstagram" class="pill-btn" data-channel="Instagram" aria-label="Ver o Instagram">
+          <div class="pill-btn-left">
+            <svg class="btn-icon" width="38" height="38" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="igGrad" cx="30%" cy="107%" r="150%">
+                  <stop offset="0%" stop-color="#fdf497"/>
+                  <stop offset="5%" stop-color="#fdf497"/>
+                  <stop offset="45%" stop-color="#fd5949"/>
+                  <stop offset="60%" stop-color="#d6249f"/>
+                  <stop offset="90%" stop-color="#285AEB"/>
+                </radialGradient>
+              </defs>
+              <rect x="4" y="4" width="40" height="40" rx="11" fill="url(#igGrad)"/>
+              <rect x="10.5" y="10.5" width="27" height="27" rx="7.5" stroke="#FFFFFF" stroke-width="2.6"/>
+              <circle cx="24" cy="24" r="6.3" stroke="#FFFFFF" stroke-width="2.6"/>
+              <circle cx="31.8" cy="16.2" r="1.7" fill="#FFFFFF"/>
+            </svg>
+            <span class="btn-divider"></span>
+            <span class="btn-label">Instagram</span>
+          </div>
+          <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </nav>
+
+      <!-- Pilares (3 colunas) -->
+      <section class="pillars-grid" aria-label="Pilares do atendimento">
+        <div class="pillar-item">
+          <svg class="pillar-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A0E24" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/>
+            <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>
+            <path d="M8.5 8.5c1 0 1.5.5 1.5 1.5"/>
+            <path d="M15.5 8.5c-1 0-1.5.5-1.5 1.5"/>
+            <path d="M8 14c1.2 0 2-.5 2-1.5"/>
+            <path d="M16 14c-1.2 0-2-.5-2-1.5"/>
+          </svg>
+          <span class="pillar-label">Saúde Mental</span>
+        </div>
+
+        <div class="pillar-item">
+          <svg class="pillar-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4A0E24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.8-7.5-10.3A4.7 4.7 0 0 1 9.2 5.5c1.5 0 2.8.8 2.8 1.9 0-1.1 1.3-1.9 2.8-1.9a4.7 4.7 0 0 1 4.7 4.7c0 5.5-7.5 10.3-7.5 10.3z"/>
+          </svg>
+          <span class="pillar-label">Equilíbrio</span>
+        </div>
+
+        <div class="pillar-item">
+          <svg class="pillar-icon" width="30" height="28" viewBox="0 0 28 24" fill="none" stroke="#4A0E24" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 4c-2.6 3.5-3.2 8.2 0 13.5 3.2-5.3 2.6-10 0-13.5z"/>
+            <path d="M14 17.5c-4.5-2-6.8-6.4-5.4-10.6 3.5 1.2 5.4 4.8 5.4 10.6z"/>
+            <path d="M14 17.5c4.5-2 6.8-6.4 5.4-10.6-3.5 1.2-5.4 4.8-5.4 10.6z"/>
+            <path d="M14 17.5c-6.2.4-10.2-2.4-11-6.5 4.2-.6 8 1.6 11 6.5z"/>
+            <path d="M14 17.5c6.2.4 10.2-2.4 11-6.5-4.2-.6-8 1.6-11 6.5z"/>
+          </svg>
+          <span class="pillar-label">Bem-Estar</span>
+        </div>
+      </section>
+
+      <!-- Badge / frase final -->
+      <div class="final-badge">
+        <span>Você não precisa enfrentar isso sozinha!</span>
+        <svg class="badge-heart" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4A0E24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;" aria-hidden="true">
+          <path d="M12 20.5s-7.5-4.8-7.5-10.3A4.7 4.7 0 0 1 9.2 5.5c1.5 0 2.8.8 2.8 1.9 0-1.1 1.3-1.9 2.8-1.9a4.7 4.7 0 0 1 4.7 4.7c0 5.5-7.5 10.3-7.5 10.3z"/>
+        </svg>
+      </div>
+
+    </div>
+
+    <!-- Ondas orgânicas sobrepostas no rodapé -->
+    <svg class="footer-waves" viewBox="0 0 430 115" preserveAspectRatio="none" aria-hidden="true">
+      <path class="footer-wave-layer-soft" d="M0,78 C110,72 210,115 325,92 C375,82 408,76 430,80 L430,115 L0,115 Z" fill="#EAB8B0" fill-opacity="0.72"/>
+      <path class="footer-wave-layer-soft" d="M140,115 C225,105 315,78 430,86 L430,115 Z" fill="#E39E96" fill-opacity="0.65"/>
+      <path class="footer-wave-layer-wine" d="M0,22 C45,35 72,78 135,88 C175,95 205,105 225,115 L0,115 Z" fill="#6B1534"/>
+      <path class="footer-wave-layer-wine" d="M0,44 C38,58 65,86 125,96 C158,102 182,108 198,115 L0,115 Z" fill="#4A0E24"/>
+    </svg>
+
+  </main>
+
+  <div id="toast" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       CONFIGURAÇÃO — preencha só estes 3 campos
+       ============================================================ */
+    const CONFIG = {
+      // WhatsApp: só números, com 55 + DDD + número. Ex.: "5598999999999"
+      whatsappNumber: "",
+      // Mensagem que já vem escrita quando a pessoa abre o WhatsApp
+      whatsappMessage: "Olá, Brenda! Vim pelo seu link da bio e gostaria de saber mais sobre o atendimento.",
+      // Instagram: usuário sem o @. Ex.: "brendasilva.psi"
+      instagramUser: ""
+    };
+
+    /* ============================================================ */
+
+    (function setupLinks() {
+      const wa = document.getElementById('btnWhatsapp');
+      const ig = document.getElementById('btnInstagram');
+      const toast = document.getElementById('toast');
+
+      function openInNewTab(el, url) {
+        el.href = url;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+        el.dataset.ready = '1';
+      }
+
+      const number = String(CONFIG.whatsappNumber).replace(/\D/g, '');
+      if (number) {
+        openInNewTab(wa, 'https://wa.me/' + number + '?text=' + encodeURIComponent(CONFIG.whatsappMessage));
+      }
+
+      const user = String(CONFIG.instagramUser).trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/$/, '');
+      if (user) {
+        openInNewTab(ig, 'https://www.instagram.com/' + encodeURIComponent(user) + '/');
+      }
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2800);
+      }
+
+      // Se o link ainda não foi configurado, não navega e avisa
+      [wa, ig].forEach(function (el) {
+        el.addEventListener('click', function (event) {
+          if (el.dataset.ready !== '1') {
+            event.preventDefault();
+            showToast('Configure o link do ' + el.dataset.channel + ' no começo do script (CONFIG).');
+          }
+        });
+      });
+    })();
+
+    // Parallax sutil nos ramos botânicos (só com mouse e sem "reduzir movimento")
+    (function initSubtleParallax() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const card = document.getElementById('bioCard');
+      const leftLeaf = document.getElementById('botanicalLeft');
+      const rightLeaf = document.getElementById('botanicalRight');
+      if (!card || !leftLeaf || !rightLeaf) return;
+
+      card.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        const rect = card.getBoundingClientRect();
+        const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+
+        leftLeaf.style.translate = (normX * 3.5) + 'px ' + (normY * 4) + 'px';
+        rightLeaf.style.translate = (-normX * 3.5) + 'px ' + (-normY * 4) + 'px';
+      });
+
+      card.addEventListener('pointerleave', function () {
+        leftLeaf.style.translate = '0px 0px';
+        rightLeaf.style.translate = '0px 0px';
+      });
+    })();
+  </script>
+</body>
+</html>
