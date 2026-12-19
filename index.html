@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brenda Pereira da Silva — Psicóloga Clínica | CRP 22/06350</title>
+  <meta name="description" content="Psicóloga especialista em Gestalt-Terapia e ABA. Atendimento para famílias de crianças com TEA e TDAH e adultos. Online e presencial em Santa Inês–MA." />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            apple: {
+              bg: '#FBFBFD',
+              surface: '#F5F5F7',
+              ink: '#1D1D1F',
+              muted: '#6E6E73',
+              line: '#D2D2D7',
+            },
+            lilac: {
+              50: '#F8F6FC',
+              100: '#F1ECF8',
+              200: '#EAE2F4',
+              300: '#D4C5EA',
+              400: '#A88ED0',
+              500: '#8B6FB8',
+              600: '#6D5199',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background-color: #FBFBFD;
+      color: #1D1D1F;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header flutuante clean estilo Apple */
+    #site-header {
+      transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+    }
+    #site-header.scrolled #header-inner {
+      background-color: rgba(251, 251, 253, 0.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-color: rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 30px -12px rgba(29, 29, 31, 0.12);
+    }
+
+    /* Botão flutuante WhatsApp */
+    #whatsapp-float {
+      transition: transform 0.25s var(--ease-apple), box-shadow 0.25s ease;
+    }
+    #whatsapp-float:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 18px 36px -12px rgba(37, 211, 102, 0.55);
+    }
+
+    /* Animação Aurora nativa (sem vídeo) */
+    @keyframes aurora-drift-1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(6%, -4%) scale(1.08); }
+      66% { transform: translate(-4%, 6%) scale(0.95); }
+    }
+    @keyframes aurora-drift-2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(-7%, 5%) scale(1.1); }
+      66% { transform: translate(5%, -6%) scale(0.96); }
+    }
+    @keyframes silk-drift-top {
+      0%, 100% { transform: translateX(0%) translateY(0px) scaleY(1); }
+      50% { transform: translateX(-8%) translateY(16px) scaleY(1.15); }
+    }
+    @keyframes silk-drift-bottom {
+      0%, 100% { transform: translateX(-6%) translateY(0px) scaleY(1); }
+      50% { transform: translateX(4%) translateY(-18px) scaleY(1.16); }
+    }
+    @keyframes lavender-sway-left {
+      0%, 100% { transform: rotate(-8deg) translateY(0); }
+      50% { transform: rotate(5deg) translateY(-6px); }
+    }
+    @keyframes lavender-sway-right {
+      0%, 100% { transform: rotate(8deg) translateY(0); }
+      50% { transform: rotate(-5deg) translateY(-6px); }
+    }
+    @keyframes sunbeam-pulse {
+      0%, 100% { opacity: 0.48; transform: rotate(-30deg) scale(1); }
+      50% { opacity: 0.88; transform: rotate(-22deg) scale(1.08); }
+    }
+    @keyframes dust-float {
+      0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.85; }
+      75% { opacity: 0.65; }
+      100% { transform: translateY(-70px) translateX(18px) scale(1.2); opacity: 0; }
+    }
+
+    .aurora-orb-1 { animation: aurora-drift-1 14s ease-in-out infinite; }
+    .aurora-orb-2 { animation: aurora-drift-2 18s ease-in-out infinite; }
+    .silk-wave-top {
+      width: 120%;
+      animation: silk-drift-top 7.5s ease-in-out infinite;
+      will-change: transform;
+    }
+    .silk-wave-bottom {
+      width: 120%;
+      animation: silk-drift-bottom 8.8s ease-in-out infinite;
+      will-change: transform;
+    }
+    .lavender-left {
+      transform-origin: bottom left;
+      animation: lavender-sway-left 5.2s ease-in-out infinite;
+      filter: blur(2.5px);
+    }
+    .lavender-right {
+      transform-origin: bottom right;
+      animation: lavender-sway-right 5.8s ease-in-out infinite;
+      filter: blur(3px);
+    }
+    .lavender-top-right {
+      transform-origin: top right;
+      animation: lavender-sway-right 6.4s ease-in-out infinite;
+      filter: blur(4px);
+    }
+    .sunbeam { animation: sunbeam-pulse 6.5s ease-in-out infinite; }
+    .dust-particle {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,244,224,0.4) 60%, transparent 100%);
+      animation: dust-float linear infinite;
+    }
+
+    /* Entrada escalonada do Hero */
+    @keyframes apple-rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-anim {
+      opacity: 0;
+      animation: apple-rise 0.85s var(--ease-apple) forwards;
+    }
+    .d-1 { animation-delay: 0.05s; }
+    .d-2 { animation-delay: 0.14s; }
+    .d-3 { animation-delay: 0.24s; }
+    .d-4 { animation-delay: 0.34s; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s var(--ease-apple), transform 0.8s var(--ease-apple);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Acordeão FAQ suave */
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s var(--ease-apple);
+    }
+    .faq-item[data-open="true"] .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-item[data-open="true"] .faq-plus {
+      transform: rotate(45deg);
+      color: #8B6FB8;
+    }
+    .faq-plus {
+      transition: transform 0.3s var(--ease-apple), color 0.25s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb-1, .aurora-orb-2, .silk-wave-top, .silk-wave-bottom,
+      .lavender-left, .lavender-right, .lavender-top-right, .sunbeam, .dust-particle {
+        animation: none;
+      }
+      .hero-anim, .reveal { opacity: 1; transform: none; animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-lilac-200 selection:text-apple-ink">
+
+  <!-- ================= 1. HEADER FIXO CLEAN ================= -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <div id="header-inner" class="pointer-events-auto max-w-4xl mx-auto px-5 h-12 sm:h-13 rounded-full bg-white/60 backdrop-blur-md border border-black/[0.05] flex items-center justify-between transition-all duration-300">
+      <a href="#inicio" class="text-[14px] sm:text-[15px] font-semibold tracking-tight text-apple-ink hover:opacity-70 transition-opacity">
+        Brenda Silva
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs text-apple-muted font-medium">
+        <a href="#sobre" class="hover:text-apple-ink transition-colors">Sobre</a>
+        <a href="#atuacao" class="hover:text-apple-ink transition-colors">Atuação</a>
+        <a href="#valores" class="hover:text-apple-ink transition-colors">Valores</a>
+        <a href="#jornada" class="hover:text-apple-ink transition-colors">Jornada</a>
+        <a href="#faq" class="hover:text-apple-ink transition-colors">FAQ</a>
+        <a href="#contato" class="hover:text-apple-ink transition-colors">Contato</a>
+      </nav>
+
+      <!-- Botão Menu Mobile -->
+      <button
+        id="menu-toggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        class="md:hidden p-1.5 -mr-1.5 text-apple-ink hover:opacity-70 transition-opacity"
+      >
+        <svg id="icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 8h16"/><path d="M4 16h16"/>
+        </svg>
+        <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6 6l12 12"/><path d="M18 6l-12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu Dropdown Mobile -->
+    <div id="mobile-menu" class="pointer-events-auto md:hidden hidden max-w-4xl mx-auto mt-2 rounded-3xl bg-white/95 backdrop-blur-xl border border-black/[0.06] shadow-lg px-5 py-3">
+      <nav class="flex flex-col text-[15px] font-medium text-apple-ink">
+        <a href="#sobre" class="mobile-link py-3 border-b border-black/5 hover:text-lilac-600 transition-colors">Sobre</a>
+        <a href="#atuacao" class="mobile-link py-3 border-b border-black/5 hover:text-lilac-600 transition-colors">Áreas de Atuação</a>
+        <a href="#valores" class="mobile-link py-3 border-b border-black/5 hover:text-lilac-600 transition-colors">Valores e Pacotes</a>
+        <a href="#jornada" class="mobile-link py-3 border-b border-black/5 hover:text-lilac-600 transition-colors">Como Funciona</a>
+        <a href="#faq" class="mobile-link py-3 border-b border-black/5 hover:text-lilac-600 transition-colors">FAQ</a>
+        <a href="#contato" class="mobile-link py-3 hover:text-lilac-600 transition-colors">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 2. HERO ================= -->
+    <section id="inicio" class="relative min-h-[100svh] flex items-center pt-20 pb-16 sm:pt-28 sm:pb-24 overflow-hidden">
+      <!-- Fundo Aurora 100% Nativo (HTML/CSS/SVG) -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true" style="background: linear-gradient(155deg, #FBFBFD 0%, #F1ECF8 52%, #EAE2F4 100%);">
+        <!-- Feixe de luz solar diagonal -->
+        <div class="sunbeam absolute -top-24 -right-24 w-[28rem] h-[42rem] sm:w-[44rem] sm:h-[58rem] origin-top-right" style="background: linear-gradient(205deg, rgba(255,248,230,0.85) 0%, rgba(255,241,214,0.35) 38%, transparent 72%); filter: blur(18px);"></div>
+
+        <!-- Orbes suaves -->
+        <div class="aurora-orb-1 absolute -top-24 -left-20 w-[20rem] h-[20rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-lilac-200/50 blur-[80px]"></div>
+        <div class="aurora-orb-2 absolute bottom-10 -right-24 w-[18rem] h-[18rem] sm:w-[32rem] sm:h-[32rem] rounded-full bg-lilac-300/35 blur-[80px]"></div>
+
+        <!-- Fitas de seda translúcidas (Superior) -->
+        <svg class="silk-wave-top absolute top-[6%] sm:top-[8%] -left-[10%] h-40 sm:h-64 opacity-70" viewBox="0 0 1440 260" fill="none" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="silkTop1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#D4C5EA" stop-opacity="0.15"/>
+              <stop offset="35%" stop-color="#A88ED0" stop-opacity="0.38"/>
+              <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#C9B7E8" stop-opacity="0.18"/>
+            </linearGradient>
+            <linearGradient id="silkTop2" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.2"/>
+              <stop offset="50%" stop-color="#EAE2F4" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#A88ED0" stop-opacity="0.25"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 95C220 20 420 175 720 110C1020 45 1220 160 1440 85L1440 155C1220 215 1020 115 720 165C420 215 220 90 0 155Z" fill="url(#silkTop1)"/>
+          <path d="M0 120C260 185 480 35 760 115C1040 195 1240 50 1440 125" stroke="url(#silkTop2)" stroke-width="2.5"/>
+        </svg>
+
+        <!-- Fitas de seda translúcidas (Inferior) -->
+        <svg class="silk-wave-bottom absolute bottom-[22%] sm:bottom-[14%] -left-[10%] h-44 sm:h-72 opacity-80" viewBox="0 0 1440 280" fill="none" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="silkBot1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#D4C5EA" stop-opacity="0.2"/>
+              <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+              <stop offset="70%" stop-color="#A88ED0" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#F1ECF8" stop-opacity="0.15"/>
+            </linearGradient>
+            <linearGradient id="silkBot2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.15"/>
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#D4C5EA" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 140C280 60 520 210 820 125C1120 40 1280 180 1440 110L1440 230C1200 265 980 165 720 210C460 255 240 175 0 235Z" fill="url(#silkBot1)"/>
+          <path d="M0 155C290 75 540 215 830 135C1120 55 1290 180 1440 118" stroke="url(#silkBot2)" stroke-width="2.2"/>
+        </svg>
+
+        <!-- Ramos de lavanda desfocados -->
+        <svg class="lavender-top-right absolute -top-6 -right-4 w-32 sm:w-48 h-48 sm:h-64 opacity-45" viewBox="0 0 160 240" fill="none">
+          <path d="M135 0C115 55 92 105 68 165" stroke="#8F947E" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="78" cy="145" rx="7" ry="11" transform="rotate(28 78 145)" fill="#8B6FB8"/>
+          <ellipse cx="90" cy="120" rx="8" ry="12" transform="rotate(24 90 120)" fill="#A88ED0"/>
+          <ellipse cx="76" cy="112" rx="6" ry="10" transform="rotate(35 76 112)" fill="#B59ED8"/>
+          <ellipse cx="102" cy="92" rx="8" ry="12" transform="rotate(20 102 92)" fill="#8B6FB8"/>
+          <ellipse cx="90" cy="84" rx="6" ry="10" transform="rotate(30 90 84)" fill="#A88ED0"/>
+          <ellipse cx="114" cy="64" rx="7" ry="11" transform="rotate(18 114 64)" fill="#8B6FB8"/>
+          <ellipse cx="102" cy="54" rx="5.5" ry="9" transform="rotate(28 102 54)" fill="#C2AEE0"/>
+        </svg>
+
+        <svg class="lavender-left absolute bottom-[18%] sm:bottom-[10%] -left-5 w-28 sm:w-44 h-56 sm:h-80 opacity-50" viewBox="0 0 140 280" fill="none">
+          <path d="M18 280C32 200 50 130 68 48" stroke="#7E866F" stroke-width="2.6" stroke-linecap="round"/>
+          <ellipse cx="64" cy="62" rx="7" ry="12" transform="rotate(16 64 62)" fill="#8B6FB8"/>
+          <ellipse cx="52" cy="78" rx="6.5" ry="11" transform="rotate(-12 52 78)" fill="#A88ED0"/>
+          <ellipse cx="62" cy="96" rx="8" ry="12" transform="rotate(18 62 96)" fill="#8B6FB8"/>
+          <ellipse cx="47" cy="116" rx="7" ry="11" transform="rotate(-10 47 116)" fill="#A88ED0"/>
+          <ellipse cx="56" cy="134" rx="8" ry="13" transform="rotate(16 56 134)" fill="#8B6FB8"/>
+          <ellipse cx="41" cy="156" rx="7" ry="11" transform="rotate(-8 41 156)" fill="#B59ED8"/>
+          <ellipse cx="49" cy="176" rx="7.5" ry="12" transform="rotate(14 49 176)" fill="#8B6FB8"/>
+        </svg>
+
+        <svg class="lavender-right absolute bottom-[6%] sm:bottom-[4%] -right-4 w-28 sm:w-44 h-52 sm:h-72 opacity-50" viewBox="0 0 140 260" fill="none">
+          <path d="M122 260C106 185 88 122 68 48" stroke="#7E866F" stroke-width="2.6" stroke-linecap="round"/>
+          <ellipse cx="72" cy="60" rx="6.5" ry="11" transform="rotate(-18 72 60)" fill="#8B6FB8"/>
+          <ellipse cx="86" cy="78" rx="7" ry="11" transform="rotate(12 86 78)" fill="#A88ED0"/>
+          <ellipse cx="76" cy="98" rx="8" ry="12" transform="rotate(-16 76 98)" fill="#8B6FB8"/>
+          <ellipse cx="92" cy="118" rx="7.5" ry="11" transform="rotate(14 92 118)" fill="#A88ED0"/>
+          <ellipse cx="84" cy="138" rx="8" ry="12" transform="rotate(-12 84 138)" fill="#8B6FB8"/>
+          <ellipse cx="98" cy="158" rx="7" ry="11" transform="rotate(12 98 158)" fill="#B59ED8"/>
+        </svg>
+
+        <!-- Partículas discretas de luz -->
+        <span class="dust-particle w-1.5 h-1.5 top-[22%] left-[18%]" style="animation-duration: 9s; animation-delay: 0s;"></span>
+        <span class="dust-particle w-2 h-2 top-[38%] right-[22%]" style="animation-duration: 12s; animation-delay: 2s;"></span>
+        <span class="dust-particle w-1 h-1 top-[55%] left-[32%]" style="animation-duration: 10s; animation-delay: 1s;"></span>
+        <span class="dust-particle w-1.5 h-1.5 top-[30%] right-[35%]" style="animation-duration: 11s; animation-delay: 3.5s;"></span>
+        <span class="dust-particle w-2 h-2 top-[68%] right-[16%]" style="animation-duration: 13s; animation-delay: 1.5s;"></span>
+        <span class="dust-particle w-1 h-1 top-[46%] left-[12%]" style="animation-duration: 8.5s; animation-delay: 4s;"></span>
+
+        <!-- Fusão suave com o restante da página -->
+        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FBFBFD] to-transparent"></div>
+      </div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
+        <p class="hero-anim d-1 inline-flex items-center gap-2 rounded-full bg-white/70 backdrop-blur-md border border-black/[0.06] px-4 py-1.5 text-[11px] sm:text-xs font-medium text-lilac-600 mb-5">
+          Psicologia Clínica • Online &amp; Presencial
+        </p>
+
+        <h1 class="hero-anim d-2 text-[2.25rem] sm:text-6xl lg:text-[4.6rem] font-semibold tracking-[-0.04em] leading-[1.06] text-apple-ink">
+          Sua mente merece<br />
+          <span class="text-lilac-500">espaço para respirar.</span>
+        </h1>
+
+        <p class="hero-anim d-3 mt-4 sm:mt-5 text-sm sm:text-xl text-apple-muted max-w-xl mx-auto leading-relaxed">
+          Escuta qualificada, acolhimento sem julgamentos e cuidado no seu ritmo.
+        </p>
+
+        <div class="hero-anim d-4 mt-7 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href="https://wa.me/559887076076?text=Ol%C3%A1%2C%20Brenda!%20Gostaria%20de%20agendar%20uma%20conversa."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-apple-ink text-white px-8 py-3.5 text-sm font-medium hover:bg-lilac-600 transition-colors"
+          >
+            Agendar conversa
+          </a>
+          <a
+            href="#atuacao"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-1 rounded-full px-6 py-2.5 text-sm font-medium text-lilac-600 hover:text-lilac-500 transition-colors"
+          >
+            <span>Explorar atuação</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Card vertical Apple-like pronto para a foto oficial ("foto-brenda.jpg") -->
+        <div class="hero-anim d-4 mt-10 sm:mt-14 mx-auto max-w-[18.5rem] sm:max-w-[22rem]">
+          <div class="relative overflow-hidden rounded-[2rem] bg-white p-2 border border-black/[0.06] ring-1 ring-black/[0.03] shadow-[0_28px_70px_-28px_rgba(29,29,31,0.22)]">
+            <div class="relative overflow-hidden rounded-[1.5rem] aspect-[4/5] bg-lilac-100">
+              <img
+                src="foto-brenda.jpg"
+                alt="Brenda Pereira da Silva — Psicóloga Clínica"
+                class="w-full h-full object-cover object-top"
+                onerror="this.src='https://placehold.co/800x1000/F1ECF8/6D5199?text=Foto+Oficial+Brenda+Silva';"
+              />
+            </div>
+            <div class="px-3 pt-3.5 pb-2 text-center">
+              <p class="text-xs sm:text-[13px] font-medium tracking-tight text-apple-ink">
+                Brenda Pereira da Silva • Psicóloga Clínica • CRP 22/06350
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. FAIXA DE MÉTRICAS ================= -->
+    <section class="py-12 sm:py-16 bg-apple-surface border-t border-black/[0.06]">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 grid grid-cols-3 gap-4 sm:gap-8 text-center reveal">
+        <div>
+          <p class="text-2xl sm:text-4xl font-semibold tracking-tight text-apple-ink">50<span class="text-lilac-500 text-lg sm:text-2xl">min</span></p>
+          <p class="text-[11px] sm:text-xs text-apple-muted mt-1 font-medium">De escuta dedicada</p>
+        </div>
+        <div class="border-x border-black/[0.08] px-2">
+          <p class="text-2xl sm:text-4xl font-semibold tracking-tight text-apple-ink">100<span class="text-lilac-500 text-lg sm:text-2xl">%</span></p>
+          <p class="text-[11px] sm:text-xs text-apple-muted mt-1 font-medium">Sigilo ético e seguro</p>
+        </div>
+        <div>
+          <p class="text-2xl sm:text-4xl font-semibold tracking-tight text-apple-ink">Online</p>
+          <p class="text-[11px] sm:text-xs text-apple-muted mt-1 font-medium">Ou presencial em Santa Inês–MA</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. SOBRE / BIO ================= -->
+    <section id="sobre" class="py-24 sm:py-32 bg-white border-t border-black/[0.06]">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 reveal">
+        <div class="rounded-[2rem] bg-apple-surface/70 border border-black/[0.05] p-8 sm:p-14 text-center">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-lilac-500 mb-3">Sobre</p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-apple-ink mb-6">
+            Sobre a psicóloga
+          </h2>
+          <p class="text-base sm:text-lg text-apple-muted leading-relaxed max-w-2xl mx-auto">
+            Psicóloga especialista em Gestalt-Terapia e em ABA, com formação em Psicologia do Tráfego. Atende famílias de crianças com TEA e TDAH e adultos, com escuta qualificada e acolhimento.
+          </p>
+          <div class="mt-8 pt-6 border-t border-black/[0.08] flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm text-apple-muted font-medium">
+            <span class="inline-flex items-center gap-2 text-apple-ink font-semibold">
+              <svg class="w-4 h-4 text-lilac-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              CRP 22/06350
+            </span>
+            <span class="hidden sm:inline text-black/20">•</span>
+            <span class="inline-flex items-center gap-2">
+              <svg class="w-4 h-4 text-lilac-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Edifício Edith Alves, sala 10, Santa Inês–MA
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. ÁREAS DE ATUAÇÃO ================= -->
+    <section id="atuacao" class="py-24 sm:py-32 bg-apple-surface border-t border-black/[0.06]">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="mb-12 sm:mb-16 text-center reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-lilac-500 mb-3">Áreas de Atuação</p>
+          <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-apple-ink">
+            Cuidado pensado para<br />o seu momento.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+          <!-- Card 1 -->
+          <div class="rounded-[2rem] bg-white p-8 sm:p-10 border border-black/[0.06] ring-1 ring-black/[0.02] shadow-[0_20px_50px_-28px_rgba(29,29,31,0.12)] flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-lilac-100 text-lilac-600 flex items-center justify-center mb-6">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-apple-ink mb-3">
+                Saúde emocional, ansiedade, burnout e solidão
+              </h3>
+              <p class="text-sm sm:text-[15px] text-apple-muted leading-relaxed">
+                Acompanhamento acolhedor para adultos, oferecendo um espaço seguro para desacelerar pensamentos, compreender emoções e construir equilíbrio.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="rounded-[2rem] bg-white p-8 sm:p-10 border border-black/[0.06] ring-1 ring-black/[0.02] shadow-[0_20px_50px_-28px_rgba(29,29,31,0.12)] flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-2xl bg-lilac-100 text-lilac-600 flex items-center justify-center mb-6">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-apple-ink mb-3">
+                Famílias de crianças com TEA e TDAH
+              </h3>
+              <p class="text-sm sm:text-[15px] text-apple-muted leading-relaxed">
+                Psicoterapia da criança, orientação aos pais e avaliação com base em Gestalt-Terapia e ABA, fortalecendo o desenvolvimento e a rotina familiar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destaque Faixa Etária -->
+        <div class="mt-8 text-center reveal">
+          <p class="inline-flex items-center gap-2 rounded-full bg-white border border-black/[0.06] px-5 py-2.5 text-xs sm:text-sm font-medium text-apple-ink shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-lilac-500"></span>
+            Atendimento para crianças de todas as idades e adultos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. VALORES E PACOTES ================= -->
+    <section id="valores" class="py-24 sm:py-32 bg-white border-t border-black/[0.06]">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="mb-12 sm:mb-16 text-center reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-lilac-500 mb-3">Valores e Pacotes</p>
+          <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-apple-ink">
+            Investimento claro<br />e sem surpresas.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <!-- Sessão avulsa -->
+          <div class="rounded-[2rem] bg-apple-surface p-8 border border-black/[0.05] flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-apple-muted mb-3">Sessão avulsa</p>
+              <p class="text-4xl font-semibold tracking-tight text-apple-ink">
+                R$ 120
+              </p>
+              <p class="mt-4 text-sm text-apple-muted leading-relaxed">
+                Pra conhecer e começar, sem compromisso.
+              </p>
+            </div>
+            <a
+              href="https://wa.me/559887076076?text=Ol%C3%A1%2C%20Brenda!%20Gostaria%20de%20agendar%20uma%20sess%C3%A3o%20avulsa%20(R%24%20120)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-8 w-full inline-flex items-center justify-center rounded-full bg-white text-apple-ink border border-black/10 px-6 py-3 text-sm font-medium hover:border-lilac-400 hover:text-lilac-600 transition-colors"
+            >
+              Agendar sessão avulsa
+            </a>
+          </div>
+
+          <!-- Pacote mensal (Destaque sutil) -->
+          <div class="relative rounded-[2rem] bg-lilac-50 p-8 border border-lilac-300/70 ring-1 ring-lilac-300/40 shadow-[0_24px_60px_-28px_rgba(139,111,184,0.35)] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <p class="text-xs font-semibold uppercase tracking-wider text-lilac-600">Pacote mensal</p>
+                <span class="rounded-full bg-lilac-500 text-white text-[10px] font-semibold px-2.5 py-0.5">4 sessões</span>
+              </div>
+              <p class="text-4xl font-semibold tracking-tight text-apple-ink">
+                R$ 400
+              </p>
+              <p class="mt-4 text-sm text-apple-muted leading-relaxed">
+                Sai R$ 100 por sessão, pra quem faz terapia toda semana.
+              </p>
+            </div>
+            <a
+              href="https://wa.me/559887076076?text=Ol%C3%A1%2C%20Brenda!%20Tenho%20interesse%20no%20pacote%20mensal%20de%204%20sess%C3%B5es%20(R%24%20400)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-8 w-full inline-flex items-center justify-center rounded-full bg-apple-ink text-white px-6 py-3 text-sm font-medium hover:bg-lilac-600 transition-colors"
+            >
+              Escolher pacote mensal
+            </a>
+          </div>
+
+          <!-- Pacote família TEA/TDAH -->
+          <div class="rounded-[2rem] bg-apple-surface p-8 border border-black/[0.05] flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-apple-muted mb-3">Pacote família TEA/TDAH</p>
+              <p class="text-4xl font-semibold tracking-tight text-apple-ink">
+                R$ 450<span class="text-sm font-medium text-apple-muted">/mês</span>
+              </p>
+              <p class="mt-4 text-sm text-apple-muted leading-relaxed">
+                4 sessões da criança + 1 orientação aos pais.
+              </p>
+            </div>
+            <a
+              href="https://wa.me/559887076076?text=Ol%C3%A1%2C%20Brenda!%20Gostaria%20de%20saber%20mais%20sobre%20o%20pacote%20fam%C3%ADlia%20TEA%2FTDAH%20(R%24%20450%2Fm%C3%AAs)."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-8 w-full inline-flex items-center justify-center rounded-full bg-white text-apple-ink border border-black/10 px-6 py-3 text-sm font-medium hover:border-lilac-400 hover:text-lilac-600 transition-colors"
+            >
+              Agendar pacote família
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. JORNADA DO PACIENTE ================= -->
+    <section id="jornada" class="py-24 sm:py-32 bg-apple-surface border-t border-black/[0.06]">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+        <div class="mb-14 sm:mb-16 text-center reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-lilac-500 mb-3">Como Funciona</p>
+          <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-apple-ink">
+            A jornada do paciente.
+          </h2>
+        </div>
+
+        <ol class="relative border-l border-lilac-300/60 ml-3 sm:ml-6 space-y-10">
+          <li class="pl-7 sm:pl-10 relative reveal">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-lilac-500 ring-4 ring-apple-surface"></span>
+            <p class="text-xs font-semibold uppercase tracking-wider text-lilac-600 mb-1">01 • Primeiro contato</p>
+            <p class="text-sm sm:text-base text-apple-ink leading-relaxed">
+              O processo começa com o primeiro contato, quando busco acolher o paciente, ouvir sua demanda e explicar como funciona o acompanhamento psicológico.
+            </p>
+          </li>
+
+          <li class="pl-7 sm:pl-10 relative reveal">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-lilac-500 ring-4 ring-apple-surface"></span>
+            <p class="text-xs font-semibold uppercase tracking-wider text-lilac-600 mb-1">02 • Avaliação inicial</p>
+            <p class="text-sm sm:text-base text-apple-ink leading-relaxed">
+              Nas primeiras sessões, realizo uma avaliação inicial, conhecendo sua história, suas dificuldades, seu contexto familiar e emocional, para compreender melhor suas necessidades.
+            </p>
+          </li>
+
+          <li class="pl-7 sm:pl-10 relative reveal">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-lilac-500 ring-4 ring-apple-surface"></span>
+            <p class="text-xs font-semibold uppercase tracking-wider text-lilac-600 mb-1">03 • Objetivos e estratégias</p>
+            <p class="text-sm sm:text-base text-apple-ink leading-relaxed">
+              A partir disso, construímos juntos os objetivos terapêuticos e as estratégias que serão utilizadas durante o processo.
+            </p>
+          </li>
+
+          <li class="pl-7 sm:pl-10 relative reveal">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-lilac-500 ring-4 ring-apple-surface"></span>
+            <p class="text-xs font-semibold uppercase tracking-wider text-lilac-600 mb-1">04 • Frequência e duração</p>
+            <p class="text-sm sm:text-base text-apple-ink leading-relaxed">
+              Os atendimentos geralmente acontecem uma vez por semana, com duração média de 50 minutos, podendo variar conforme a necessidade de cada paciente.
+            </p>
+          </li>
+
+          <li class="pl-7 sm:pl-10 relative reveal">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-lilac-500 ring-4 ring-apple-surface"></span>
+            <p class="text-xs font-semibold uppercase tracking-wider text-lilac-600 mb-1">05 • Acompanhamento</p>
+            <p class="text-sm sm:text-base text-apple-ink leading-relaxed">
+              Ao longo do acompanhamento, observo sua evolução, suas dificuldades e conquistas, sempre respeitando seu tempo e sua individualidade.
+            </p>
+          </li>
+
+          <li class="pl-7 sm:pl-10 relative reveal">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-lilac-500 ring-4 ring-apple-surface"></span>
+            <p class="text-xs font-semibold uppercase tracking-wider text-lilac-600 mb-1">06 • Espaço seguro</p>
+            <p class="text-sm sm:text-base text-apple-ink leading-relaxed">
+              Meu objetivo é oferecer um espaço seguro, acolhedor e sem julgamentos, que favoreça o autoconhecimento, o desenvolvimento emocional e a autonomia do paciente.
+            </p>
+          </li>
+
+          <li class="pl-7 sm:pl-10 relative reveal">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-lilac-500 ring-4 ring-apple-surface"></span>
+            <p class="text-xs font-semibold uppercase tracking-wider text-lilac-600 mb-1">07 • Encerramento</p>
+            <p class="text-sm sm:text-base text-apple-ink leading-relaxed">
+              O encerramento acontece de forma gradual e planejada, quando percebemos que os objetivos foram alcançados ou que o paciente se sente mais preparado para lidar com suas demandas.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= 8. FAQ ================= -->
+    <section id="faq" class="py-24 sm:py-32 bg-white border-t border-black/[0.06]">
+      <div class="max-w-2xl mx-auto px-5 sm:px-8 reveal">
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-apple-ink text-center mb-12">
+          Dúvidas frequentes
+        </h2>
+
+        <div class="divide-y divide-black/10 border-y border-black/10">
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left text-apple-ink font-medium text-[15px] sm:text-base">
+              <span>Como agendar a primeira sessão?</span>
+              <span class="faq-plus text-xl text-apple-muted leading-none">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="overflow-hidden pb-5 text-sm text-apple-muted leading-relaxed">
+                O agendamento é feito diretamente pelo WhatsApp (+55 98 8707-6076), de forma rápida e acolhedora, para encontrarmos o melhor horário para você ou sua família.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left text-apple-ink font-medium text-[15px] sm:text-base">
+              <span>Quanto tempo dura cada sessão?</span>
+              <span class="faq-plus text-xl text-apple-muted leading-none">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="overflow-hidden pb-5 text-sm text-apple-muted leading-relaxed">
+                As sessões têm duração média de 50 minutos e geralmente acontecem uma vez por semana, podendo variar conforme a necessidade de cada paciente.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left text-apple-ink font-medium text-[15px] sm:text-base">
+              <span>O atendimento é sigiloso?</span>
+              <span class="faq-plus text-xl text-apple-muted leading-none">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="overflow-hidden pb-5 text-sm text-apple-muted leading-relaxed">
+                Sim. Todo o processo segue rigorosamente o Código de Ética Profissional do Psicólogo, garantindo 100% de sigilo e um espaço seguro.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left text-apple-ink font-medium text-[15px] sm:text-base">
+              <span>Os atendimentos são online ou presenciais?</span>
+              <span class="faq-plus text-xl text-apple-muted leading-none">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="overflow-hidden pb-5 text-sm text-apple-muted leading-relaxed">
+                Ambos. Atendimentos online por videochamada segura e presenciais no Edifício Edith Alves, sala 10, Santa Inês–MA.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button type="button" class="faq-trigger w-full py-5 flex items-center justify-between text-left text-apple-ink font-medium text-[15px] sm:text-base">
+              <span>Como funciona a remarcação de sessões?</span>
+              <span class="faq-plus text-xl text-apple-muted leading-none">+</span>
+            </button>
+            <div class="faq-body">
+              <div class="overflow-hidden pb-5 text-sm text-apple-muted leading-relaxed">
+                Caso surja algum imprevisto, basta avisar com antecedência pelo WhatsApp para combinarmos um novo horário disponível.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9. CONTATO & CTA FINAL ================= -->
+    <section id="contato" class="py-24 sm:py-32 bg-lilac-100/70 border-t border-black/[0.06] px-5 sm:px-8">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-lilac-600 mb-3">Contato</p>
+        <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-apple-ink mb-4">
+          Vamos conversar?
+        </h2>
+        <p class="text-base sm:text-lg text-apple-muted max-w-md mx-auto mb-9">
+          Dê o primeiro passo no seu ritmo. Escolha o canal que for mais confortável para você.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-10">
+          <a
+            href="https://wa.me/559887076076?text=Ol%C3%A1%2C%20Brenda!%20Gostaria%20de%20agendar%20uma%20sess%C3%A3o."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-apple-ink text-white px-8 py-3.5 text-sm font-medium hover:bg-lilac-600 transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            +55 98 8707-6076
+          </a>
+          <a
+            href="https://www.instagram.com/brenda_silvapsicologa"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white border border-black/10 px-8 py-3.5 text-sm font-medium text-apple-ink hover:border-lilac-400 hover:text-lilac-600 transition-colors"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            @brenda_silvapsicologa
+          </a>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-apple-muted">
+          <a href="mailto:silva.brendapsi@gmail.com" class="hover:text-lilac-600 transition-colors">
+            silva.brendapsi@gmail.com
+          </a>
+          <span class="hidden sm:inline text-black/20">•</span>
+          <span>Edifício Edith Alves, sala 10, Santa Inês–MA</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Legal -->
+  <footer class="bg-apple-bg border-t border-black/[0.06] py-8 px-5 text-center text-xs text-apple-muted">
+    <p>Brenda Pereira da Silva • Psicóloga • CRP 22/06350</p>
+  </footer>
+
+  <!-- Botão Flutuante WhatsApp -->
+  <a
+    id="whatsapp-float"
+    href="https://wa.me/559887076076?text=Ol%C3%A1%2C%20Brenda!%20Gostaria%20de%20agendar%20uma%20sess%C3%A3o."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar com Brenda Silva no WhatsApp"
+    class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-[0_14px_28px_-10px_rgba(37,211,102,0.45)]"
+  >
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.32-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.65-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    (function () {
+      // Menu Mobile
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+
+      if (menuToggle && mobileMenu && iconOpen && iconClose) {
+        menuToggle.addEventListener('click', function () {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', !isHidden);
+          iconOpen.classList.toggle('hidden', isHidden);
+          iconClose.classList.toggle('hidden', !isHidden);
+          menuToggle.setAttribute('aria-expanded', String(isHidden));
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Glassmorphism do Header ao rolar
+      const siteHeader = document.getElementById('site-header');
+
+      window.addEventListener('scroll', function () {
+        if (siteHeader) {
+          if (window.scrollY > 24) {
+            siteHeader.classList.add('scrolled');
+          } else {
+            siteHeader.classList.remove('scrolled');
+          }
+        }
+      }, { passive: true });
+
+      // Scroll Reveal
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('visible');
+        });
+      }
+
+      // Acordeão FAQ
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(function (item) {
+        const trigger = item.querySelector('.faq-trigger');
+        if (trigger) {
+          trigger.addEventListener('click', function () {
+            const isOpen = item.getAttribute('data-open') === 'true';
+            faqItems.forEach(function (other) {
+              other.setAttribute('data-open', 'false');
+            });
+            item.setAttribute('data-open', String(!isOpen));
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
